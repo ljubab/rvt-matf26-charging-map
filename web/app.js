@@ -194,3 +194,26 @@ document.querySelector("#search").addEventListener("submit", (event) => {
 if (!API_URL) {
   status.textContent = "Dodaj ?api=<URL iz npm run url> na kraj adrese stranice.";
 }
+
+const loadAllChargers = async () => {
+  if (!API_URL) {
+    status.textContent = "Dodaj ?api=<URL iz npm run url> na kraj adrese stranice.";
+    return;
+  }
+
+  status.textContent = "Učitavanje...";
+
+  const response = await fetch(`${API_URL}/chargers/all`);
+  if (!response.ok) {
+    throw new Error(`API je vratio ${response.status}`);
+  }
+
+  showChargers(await response.json());
+  map.setView(SERBIA_CENTER, 7);
+};
+
+document.querySelector("#show-all").addEventListener("click", () => {
+  loadAllChargers().catch((error) => {
+    status.textContent = `Greška: ${error.message}. Detalji su u konzoli browsera.`;
+  });
+});
