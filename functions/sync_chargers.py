@@ -15,7 +15,7 @@ def fetch_chargers():
 
     params = urllib.parse.urlencode({
         "key": os.environ["OCM_API_KEY"],
-        "countrycode": "RS",
+        "countryid": "199,250",  # OCM: 199 = Serbia, 250 = KiM
         "maxresults": 200,
         "compact": "true",
         "verbose": "false",
