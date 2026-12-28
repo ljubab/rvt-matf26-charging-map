@@ -21,7 +21,8 @@ const KOSMET_OUTLINE = {
 const status = document.querySelector("#status");
 
 // The map of Serbia, with OpenStreetMap tiles. The markers go into one group, so they are easy to clear.
-const map = L.map("map", { minZoom: 6 }).setView(SERBIA_CENTER, 7);
+// maxZoom mora da postoji zbog grupisanja markera (markercluster)
+const map = L.map("map", { minZoom: 6, maxZoom: 18 }).setView(SERBIA_CENTER, 7);
 
 const loadMap = async () => {
   const response = await fetch("https://tiles.openfreemap.org/styles/liberty");
@@ -66,7 +67,8 @@ const loadMap = async () => {
 };
 loadMap().catch((error) => console.error(error));
 
-const markers = L.layerGroup().addTo(map);
+// markeri se grupisu u krug sa brojem kad su blizu; razdvajaju se kad se mapa uveca
+const markers = L.markerClusterGroup({ showCoverageOnHover: false }).addTo(map);
 
 // prazno, null ili polje koje ne postoji -> "N/A"
 const orNA = (value) => (value === null || value === undefined || String(value).trim() === "" ? "N/A" : String(value).trim());
