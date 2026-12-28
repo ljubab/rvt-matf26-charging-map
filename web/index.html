@@ -6,6 +6,8 @@
     <title>EV punjači u Srbiji</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -15,6 +17,9 @@
         <input id="town" type="text" placeholder="Grad, npr. Beograd" value="Beograd" />
         <button>Pretraži</button>
         <button type="button" id="show-all">Cela Srbija</button>
+        <select id="town-list">
+          <option value="">Izaberi grad...</option>
+        </select>
       </form>
       <p id="status"></p>
     </header>
@@ -28,6 +33,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

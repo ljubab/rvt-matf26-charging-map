@@ -2,12 +2,12 @@ from boto3.dynamodb.conditions import Key
 
 from functions.db import table
 from functions.responses import json_response
-from functions.towns import normalize_town
+from functions.towns import town_for_search
 
 
 def handler(event, context):
     params = event.get("queryStringParameters") or {}
-    town = normalize_town(params.get("town"))
+    town = town_for_search(params.get("town"))
 
     if not town:
         return json_response(400, {"error": "Missing town"})

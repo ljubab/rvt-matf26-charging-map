@@ -5,7 +5,7 @@ import urllib.request
 from decimal import Decimal
 
 from functions.db import table
-from functions.towns import town_from_address
+from functions.towns import display_name, town_from_address
 
 OCM_URL = "https://api.openchargemap.io/v3/poi"
 
@@ -30,10 +30,12 @@ def to_item(charger):
     """One OCM charger (see docs/ocm-primer.json) -> one item for our DynamoDB table."""
 
     address = charger.get("AddressInfo") or {}
+    town = town_from_address(address)
 
     item = {
         "chargerId": str(charger["ID"]),
-        "town": town_from_address(address),
+        "town": town,
+        "townName": display_name(town, address.get("Town")) if town else None,
         "townRaw": address.get("Town"),
         "title": address.get("Title"),
         "addressLine1": address.get("AddressLine1"),
