@@ -77,6 +77,12 @@ functions:
       - httpApi:
           method: GET
           path: /chargers/all
+  getTowns:
+    handler: functions/get_towns.handler
+    events:
+      - httpApi:
+          method: GET
+          path: /towns
 
 # TODO: the AWS resources, as CloudFormation.
 #   - the DynamoDB table for the chargers, with a GSI for searching by town

@@ -75,7 +75,7 @@ const orNA = (value) => (value === null || value === undefined || String(value).
 
 // the popup for one charger: naziv, adresa, grad i poštanski broj, broj priključaka, verifikovan, ID.
 const popupFor = (charger) => {
-  const town = orNA(charger.townRaw ?? charger.town);
+  const town = orNA(charger.townName ?? charger.townRaw ?? charger.town);
   const postcode = orNA(charger.postcode);
   const verified =
     charger.isRecentlyVerified === true ? "da" : charger.isRecentlyVerified === false ? "ne" : "N/A";
@@ -178,3 +178,39 @@ document.querySelector("#show-all").addEventListener("click", () => {
     status.textContent = `Greška: ${error.message}. Detalji su u konzoli browsera.`;
   });
 });
+
+// lista gradova: puni padajucu listu gradovima u kojima ima punjaca, sa brojem punjaca
+const townList = document.querySelector("#town-list");
+
+const loadTowns = async () => {
+  const response = await fetch(`${API_URL}/towns`);
+  if (!response.ok) {
+    throw new Error(`API je vratio ${response.status}`);
+  }
+  const data = await response.json();
+
+  for (const town of data.towns) {
+    const option = document.createElement("option");
+    option.value = town.town;
+    option.textContent = `${town.name} (${town.chargers})`;
+    option.dataset.name = town.name;
+    townList.append(option);
+  }
+};
+
+// izbor grada iz liste radi isto sto i pretraga
+townList.addEventListener("change", () => {
+  if (!townList.value) {
+    return;
+  }
+  // izabrani grad se upise i u polje za pretragu, da se vidi sta je prikazano
+  document.querySelector("#town").value = townList.selectedOptions[0].dataset.name;
+  loadChargers(townList.value).catch((error) => {
+    console.error(error);
+    status.textContent = `Greška: ${error.message}. Detalji su u konzoli browsera.`;
+  });
+});
+
+if (API_URL) {
+  loadTowns().catch((error) => console.error(error));
+}
